@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +17,16 @@
       <Private>False</Private>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Reference>
+    <Reference
+      Include="..\BlazorApp\bin\Release\net10.0\BlazorApp.dll">
+      <Private>False</Private>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Reference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Remove="wwwroot/**" />
+    <EmbeddedResource Include="wwwroot/**" />
+    <PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" Version="10.0.3" />
+  </ItemGroup>
 </Project>

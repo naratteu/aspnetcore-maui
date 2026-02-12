@@ -14,7 +14,7 @@ namespace MauiApp.Web;
 
 public class WebAppHostProgram
 {
-    public static async Task<WebApplication> CreateWebApp(int httpPort, int httpsPort, string applicationName, X509Certificate2 certificate, MessageDispatcher messageDispatcher, CallbackLoggerProvider loggerProvider)
+    public static async Task<WebApplication> CreateWebApp(int httpPort, int httpsPort, string applicationName,MessageDispatcher messageDispatcher, CallbackLoggerProvider loggerProvider)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions
         {
@@ -23,15 +23,11 @@ public class WebAppHostProgram
         builder.WebHost.ConfigureKestrel((context, serverOptions) =>
         {
             serverOptions.Listen(IPAddress.Loopback, httpPort);
-            serverOptions.Listen(IPAddress.Loopback, httpsPort, listenOptions =>
-            {
-                listenOptions.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http1AndHttp2;
-                listenOptions.UseHttps(certificate);
-            });
         });
 
         // SignalR
         builder.Services.AddSignalR();
+        builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 
         builder.Services.AddMvc().AddApplicationPart(typeof(WebAppHostProgram).Assembly);
 
@@ -60,11 +56,15 @@ public class WebAppHostProgram
         {
             app.UseExceptionHandler("/Error");
         }
-        app.UseStaticFiles();
+        var embed = new Microsoft.Extensions.FileProviders.ManifestEmbeddedFileProvider(System.Reflection.Assembly.GetExecutingAssembly(), "wwwroot");
+        app.UseDefaultFiles(options: new() { FileProvider = embed });
+        app.UseStaticFiles(options: new() { FileProvider = embed });
 
         app.UseRouting();
 
         app.UseAuthorization();
+        app.UseHttpsRedirection();
+        app.UseAntiforgery();
 
         var api = app.MapGroup("/api");
         api.MapIdentityApi<MyUser>();
@@ -72,9 +72,9 @@ public class WebAppHostProgram
 
         //app.UseWelcomePage();
 
-        app.MapGet("/", () => "Hello World!");
+        app.MapRazorComponents<BlazorApp.Components.App>().AddInteractiveServerRenderMode();
         app.MapControllers();
-
+        
         await Auth.InitializeTestUserAsync(app.Services);
 
         return app;

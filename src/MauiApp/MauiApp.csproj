@@ -35,6 +35,10 @@
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
     <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
+
+		<AcceptAndroidSdkLicenses>true</AcceptAndroidSdkLicenses>
+		<AndroidSdkDirectory>$(MSBuildProjectDirectory)/bin/android-sdk</AndroidSdkDirectory>
+		<JavaSdkDirectory>$(MSBuildProjectDirectory)/bin/jdk</JavaSdkDirectory>
   </PropertyGroup>
 
   <ItemGroup>
@@ -68,6 +72,9 @@
     <Reference
       Include="C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App\10.0.3\*.dll"
       Exclude="C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App\10.0.3\aspnetcorev2_inprocess.dll">
+    </Reference>
+    <Reference
+      Include="..\BlazorApp\bin\Release\net10.0\BlazorApp.dll">
     </Reference>
   </ItemGroup>
 

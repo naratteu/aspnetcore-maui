@@ -25,13 +25,11 @@ public class WebAppHost : IAsyncDisposable
 
         try
         {
-            var cert = await LoadCertificateAsync();
 
             _app = await WebAppHostProgram.CreateWebApp(
                 httpPort: 5000,
                 httpsPort: 5001,
                 "MauiApp",
-                cert,
                 _colorChanger,
                 _loggerProvider);
 
