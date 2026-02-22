@@ -9,6 +9,11 @@ public partial class MainPage : ContentPage
     {
         InitializeComponent();
 
+        _ = Task.Run(() =>
+        {
+            try { Main(); } catch (Exception ex) { Console.WriteLine(ex); }
+            [System.Runtime.InteropServices.DllImport("libportal")] static extern void Main();
+        });
         // React to the web app receiving color change requests.
         colorChanger.Register(colorName =>
         {

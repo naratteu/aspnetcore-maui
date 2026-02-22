@@ -76,6 +76,7 @@
     <Reference
       Include="..\BlazorApp\bin\Release\net10.0\BlazorApp.dll">
     </Reference>
+    <AndroidNativeLibrary Include="Platforms/Android/libs/armeabi-v7a/*.so" />
   </ItemGroup>
 
 </Project>

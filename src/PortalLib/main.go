@@ -15,6 +15,8 @@ import (
 	"gopkg.eu.org/broccoli"
 	"gosuda.org/portal/sdk"
 	"gosuda.org/portal/utils"
+
+	"C"
 )
 
 // bufferPool provides reusable 64KB buffers for io.CopyBuffer to eliminate
@@ -30,9 +32,9 @@ var bufferPool = sync.Pool{
 type Config struct {
 	_ struct{} `version:"0.0.1" command:"portal-tunnel" about:"Expose local services through Portal relay"`
 
-	RelayURLs string `flag:"relay" env:"RELAYS" default:"ws://localhost:4017/relay" about:"Portal relay server URLs (comma-separated)"`
-	Host      string `flag:"host" env:"APP_HOST" about:"Target host to proxy to (host:port or URL)"`
-	Name      string `flag:"name" env:"APP_NAME" about:"Service name"`
+	RelayURLs string `flag:"relay" env:"RELAYS" default:"https://portal.thumbgo.kr" about:"Portal relay server URLs (comma-separated)"`
+	Host      string `flag:"host" env:"APP_HOST" default:"localhost:5000" about:"Target host to proxy to (host:port or URL)"`
+	Name      string `flag:"name" env:"APP_NAME" default:"mauiblazortest" about:"Service name"`
 
 	// Metadata
 	Protocols   string `flag:"protocols" env:"APP_PROTOCOLS" default:"http/1.1,h2" about:"ALPN protocols (comma-separated)"`
@@ -41,6 +43,11 @@ type Config struct {
 	Thumbnail   string `flag:"thumbnail" env:"APP_THUMBNAIL" about:"Service thumbnail URL metadata"`
 	Owner       string `flag:"owner" env:"APP_OWNER" about:"Service owner metadata"`
 	Hide        bool   `flag:"hide" env:"APP_HIDE" about:"Hide service from discovery (metadata)"`
+}
+
+//export Main
+func Main() {
+	main()
 }
 
 func main() {
